@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Logos Light</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;500;600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0a06;--ink2:#1e160a;--ink3:#2a1e0e;--gold:#c9960c;--gold2:#e8b840;--gold3:#f5d87a;--cream:#fdf7ec;--rust:#7a2d0a;--border:rgba(201,150,12,0.25);--nav-h:70px;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;font-family:'Source Sans 3',sans-serif;background:var(--ink);color:var(--cream);overflow:hidden;}
+button{font-family:'Source Sans 3',sans-serif;}
+.app-shell{width:100%;height:100vh;position:relative;}
+.page{position:absolute;inset:0;bottom:var(--nav-h);overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;transition:opacity 0.38s ease;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;}
+.page.active{opacity:1;pointer-events:all;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-sheet{background:var(--ink2);border:1px solid var(--border);border-bottom:none;border-radius:12px 12px 0 0;width:100%;max-width:600px;padding:28px 24px 44px;transform:translateY(100%);transition:transform 0.35s cubic-bezier(0.32,0.72,0,1);position:relative;}
+.modal-overlay.open .modal-sheet{transform:translateY(0);}
+.modal-handle{width:36px;height:3px;background:rgba(201,150,12,0.3);border-radius:2px;margin:0 auto 22px;}
+.modal-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold3);letter-spacing:0.08em;margin-bottom:5px;}
+.modal-sub{font-size:0.78rem;color:rgba(249,236,202,0.4);margin-bottom:20px;}
+.modal-close{position:absolute;top:18px;right:20px;background:none;border:none;color:rgba(249,236,202,0.4);font-size:1.3rem;cursor:pointer;padding:4px 8px;}
+.modal-close:hover{color:var(--gold3);}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:var(--ink2);border-top:1px solid rgba(201,150,12,0.28);display:flex;align-items:center;justify-content:space-around;z-index:100;}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:10px 24px;transition:all 0.25s;opacity:0.38;position:relative;}
+.nav-item.active{opacity:1;}
+.nav-item.active::before{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:30px;height:2px;background:var(--gold2);border-radius:0 0 2px 2px;}
+.nav-icon{font-size:1.3rem;transition:transform 0.25s;}
+.nav-item.active .nav-icon{transform:scale(1.12);}
+.nav-label{font-family:'Cinzel',serif;font-size:0.54rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold3);}
+#page-welcome{background:var(--ink);}
+.welcome-hero{position:relative;width:100%;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:60px 32px 110px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 50% -5%,rgba(240,190,50,0.2) 0%,transparent 65%),radial-gradient(ellipse 25% 50% at 50% 2%,rgba(255,215,80,0.1) 0%,transparent 55%),linear-gradient(180deg,#1c1108 0%,#0d0a06 45%,#080604 100%);}
+.ray{position:absolute;top:-5%;left:50%;transform-origin:top center;border-radius:50%;animation:rayPulse 5s ease-in-out infinite;}
+.ray:nth-child(1){width:220px;height:75vh;background:linear-gradient(180deg,rgba(255,205,60,0.14) 0%,transparent 85%);transform:translateX(-50%) rotate(-20deg);}
+.ray:nth-child(2){width:140px;height:80vh;background:linear-gradient(180deg,rgba(255,215,80,0.18) 0%,transparent 80%);transform:translateX(-50%) rotate(-7deg);animation-delay:0.9s;}
+.ray:nth-child(3){width:90px;height:85vh;background:linear-gradient(180deg,rgba(255,220,90,0.26) 0%,transparent 75%);transform:translateX(-50%) rotate(0deg);animation-delay:0.3s;}
+.ray:nth-child(4){width:140px;height:80vh;background:linear-gradient(180deg,rgba(255,215,80,0.18) 0%,transparent 80%);transform:translateX(-50%) rotate(7deg);animation-delay:1.2s;}
+.ray:nth-child(5){width:220px;height:75vh;background:linear-gradient(180deg,rgba(255,205,60,0.14) 0%,transparent 85%);transform:translateX(-50%) rotate(20deg);animation-delay:0.6s;}
+@keyframes rayPulse{0%,100%{opacity:0.7;}50%{opacity:1;}}
+.ground-glow{position:absolute;bottom:25%;left:50%;transform:translateX(-50%);width:280px;height:70px;background:radial-gradient(ellipse,rgba(190,140,20,0.15) 0%,transparent 70%);border-radius:50%;animation:glowPulse 4s ease-in-out infinite;}
+@keyframes glowPulse{0%,100%{opacity:0.6;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.1);}}
+.bible-cross{position:absolute;bottom:26%;left:50%;transform:translateX(-50%);width:22px;height:34px;opacity:0.2;}
+.bible-cross::before{content:'';position:absolute;left:50%;top:0;transform:translateX(-50%);width:4px;height:100%;background:var(--gold3);border-radius:2px;}
+.bible-cross::after{content:'';position:absolute;left:0;top:32%;width:100%;height:4px;background:var(--gold3);border-radius:2px;}
+.welcome-content{position:relative;z-index:10;max-width:340px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.w-ornament{font-size:1.6rem;color:var(--gold2);display:block;margin-bottom:18px;animation:fadeUp 1.3s 0.1s ease both;text-shadow:0 0 40px rgba(232,184,64,0.6);}
+.w-title{font-family:'Cinzel',serif;font-size:clamp(2.4rem,9vw,3.4rem);font-weight:600;letter-spacing:0.14em;color:var(--gold3);line-height:1.05;margin-bottom:6px;animation:fadeUp 1.3s 0.2s ease both;}
+.w-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(0.8rem,2.5vw,0.95rem);color:rgba(249,236,202,0.5);letter-spacing:0.32em;text-transform:uppercase;margin-bottom:32px;animation:fadeUp 1.3s 0.35s ease both;}
+.w-divider{width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 28px;animation:fadeUp 1.3s 0.45s ease both;}
+.w-verse{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,3.5vw,1.2rem);color:rgba(249,236,202,0.78);line-height:1.75;margin-bottom:36px;animation:fadeUp 1.3s 0.55s ease both;}
+.w-verse cite{display:block;font-style:normal;font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.22em;color:var(--gold);margin-top:10px;}
+.w-cta{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--ink);border:none;border-radius:1px;font-family:'Cinzel',serif;font-size:0.72rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 30px rgba(201,150,12,0.4);animation:fadeUp 1.3s 0.75s ease both;}
+.w-cta:hover{transform:translateY(-2px);}
+.w-features{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:28px;animation:fadeUp 1.3s 1s ease both;}
+.w-feat{display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0.6;}
+.w-feat-icon{font-size:1.1rem;}
+.w-feat-label{font-family:'Cinzel',serif;font-size:0.5rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold3);}
+#page-dashboard{background:#0f0c07;}
+.dash-header{background:linear-gradient(180deg,#1a1205 0%,#0f0c07 100%);padding:32px 24px 22px;border-bottom:1px solid var(--border);}
+.dash-greeting{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.88rem;color:rgba(249,236,202,0.42);margin-bottom:3px;}
+.dash-title{font-family:'Cinzel',serif;font-size:1.45rem;color:var(--gold3);letter-spacing:0.06em;}
+.section-pad{padding:18px 24px 0;}
+.section-head{font-family:'Cinzel',serif;font-size:0.57rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,150,12,0.55);margin-bottom:10px;}
+.recent-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.recent-chip{padding:7px 14px;background:rgba(255,255,255,0.04);border:1px solid rgba(201,150,12,0.18);border-radius:20px;font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:rgba(249,236,202,0.55);cursor:pointer;transition:all 0.2s;}
+.recent-chip:hover{border-color:var(--gold);color:var(--gold3);background:rgba(201,150,12,0.1);}
+.study-card{background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:3px;padding:20px;margin:16px 24px 0;position:relative;overflow:hidden;}
+.study-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.card-label{font-family:'Cinzel',serif;font-size:0.57rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:13px;}
+.passage-input{width:100%;background:rgba(0,0,0,0.3);border:1px solid rgba(201,150,12,0.28);border-radius:2px;padding:13px 15px;font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:var(--cream);outline:none;transition:border-color 0.2s;margin-bottom:10px;}
+.passage-input::placeholder{color:rgba(249,236,202,0.28);font-style:italic;}
+.passage-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,150,12,0.1);}
+.context-select{width:100%;background:rgba(0,0,0,0.3);border:1px solid rgba(201,150,12,0.28);border-radius:2px;padding:11px 15px;font-family:'Source Sans 3',sans-serif;font-size:0.85rem;color:rgba(249,236,202,0.65);outline:none;margin-bottom:13px;appearance:none;cursor:pointer;}
+.context-select option{background:#1a1205;}
+.study-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--ink);border:none;border-radius:2px;font-family:'Cinzel',serif;font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all 0.25s;box-shadow:0 4px 20px rgba(201,150,12,0.28);display:flex;align-items:center;justify-content:center;gap:10px;}
+.study-btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.study-btn:disabled{opacity:0.45;cursor:not-allowed;transform:none;}
+.error-msg{display:none;background:rgba(122,45,10,0.2);border:1px solid var(--rust);color:#e0856a;padding:12px 16px;border-radius:2px;font-size:0.84rem;margin:12px 24px 0;line-height:1.5;}
+.error-msg.visible{display:block;}
+.loading{display:none;text-align:center;padding:48px 24px;}
+.loading.visible{display:block;}
+.loading-sym{font-size:2rem;color:var(--gold2);display:block;margin-bottom:14px;animation:spinGlow 2.2s linear infinite;}
+@keyframes spinGlow{0%{opacity:0.4;transform:rotate(0deg) scale(0.9);}50%{opacity:1;text-shadow:0 0 24px rgba(232,184,64,0.9);transform:rotate(180deg) scale(1.08);}100%{opacity:0.4;transform:rotate(360deg) scale(0.9);}}
+.loading p{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(249,236,202,0.45);font-size:1rem;}
+.results{display:none;margin-bottom:24px;}
+.results.visible{display:block;animation:fadeUp 0.5s ease;}
+.result-header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px 14px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.result-ref{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold3);letter-spacing:0.06em;}
+.result-ver{font-size:0.67rem;color:rgba(249,236,202,0.32);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;}
+.save-btn-sm{padding:7px 13px;border:1px solid rgba(201,150,12,0.3);background:transparent;color:var(--gold);font-family:'Cinzel',serif;font-size:0.57rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border-radius:1px;transition:all 0.2s;}
+.save-btn-sm:hover{background:var(--gold);color:var(--ink);}
+.section{background:rgba(255,255,255,0.022);border:1px solid rgba(201,150,12,0.13);border-radius:3px;padding:18px;margin:0 24px 10px;position:relative;overflow:hidden;}
+.section::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold) 0%,transparent 100%);}
+.sec-label{font-family:'Cinzel',serif;font-size:0.57rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+.sec-content{font-family:'Cormorant Garamond',serif;font-size:1.03rem;line-height:1.75;color:rgba(249,236,202,0.78);}
+.sec-content p{margin-bottom:8px;}
+.sec-content p:last-child{margin-bottom:0;}
+.cr-item{padding:9px 0;border-bottom:1px solid rgba(201,150,12,0.08);}
+.cr-item:last-child{border-bottom:none;}
+.cr-verse{font-family:'Cinzel',serif;font-size:0.63rem;color:var(--gold2);letter-spacing:0.07em;margin-bottom:3px;}
+.cr-note{font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(249,236,202,0.68);line-height:1.5;}
+.theme-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.theme-tag{padding:5px 11px;border:1px solid rgba(201,150,12,0.38);color:var(--gold3);font-family:'Cinzel',serif;font-size:0.57rem;letter-spacing:0.1em;text-transform:uppercase;background:rgba(201,150,12,0.07);border-radius:1px;}
+.q-item{display:flex;gap:12px;margin-bottom:13px;}
+.q-item:last-child{margin-bottom:0;}
+.q-num{font-family:'Cinzel',serif;font-size:0.62rem;color:var(--gold);min-width:20px;padding-top:3px;}
+.q-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.03rem;color:rgba(249,236,202,0.78);line-height:1.6;}
+#page-account{background:#0f0c07;}
+.acc-hero{background:linear-gradient(180deg,#1a1205 0%,#0f0c07 100%);padding:44px 24px 32px;text-align:center;border-bottom:1px solid var(--border);}
+.avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--gold) 0%,var(--rust) 100%);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:1.7rem;color:var(--ink);border:2px solid rgba(201,150,12,0.35);box-shadow:0 0 30px rgba(201,150,12,0.18);}
+.acc-name{font-family:'Cinzel',serif;font-size:1.15rem;color:var(--gold3);letter-spacing:0.06em;margin-bottom:3px;}
+.acc-email{font-size:0.78rem;color:rgba(249,236,202,0.38);margin-bottom:18px;}
+.plan-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;background:rgba(201,150,12,0.12);border:1px solid rgba(201,150,12,0.35);border-radius:20px;font-family:'Cinzel',serif;font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold2);}
+.stats-row{display:flex;padding:20px 24px;gap:12px;}
+.stat-card{flex:1;background:rgba(255,255,255,0.028);border:1px solid rgba(201,150,12,0.13);border-radius:3px;padding:15px 10px;text-align:center;}
+.stat-num{font-family:'Cinzel',serif;font-size:1.55rem;color:var(--gold2);display:block;margin-bottom:3px;}
+.stat-label{font-size:0.62rem;color:rgba(249,236,202,0.38);letter-spacing:0.08em;text-transform:uppercase;}
+.upgrade-card{margin:0 24px 24px;background:linear-gradient(135deg,rgba(201,150,12,0.13) 0%,rgba(122,45,10,0.13) 100%);border:1px solid rgba(201,150,12,0.28);border-radius:4px;padding:22px;position:relative;overflow:hidden;}
+.upgrade-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rust),var(--gold),var(--rust));}
+.upgrade-title{font-family:'Cinzel',serif;font-size:0.88rem;color:var(--gold3);letter-spacing:0.06em;margin-bottom:6px;}
+.upgrade-desc{font-size:0.8rem;color:rgba(249,236,202,0.5);line-height:1.5;margin-bottom:14px;}
+.upgrade-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--ink);border:none;border-radius:2px;font-family:'Cinzel',serif;font-size:0.67rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:all 0.25s;}
+.upgrade-price{text-align:center;margin-top:9px;font-size:0.7rem;color:rgba(249,236,202,0.3);}
+.menu-section{padding:0 24px;margin-bottom:26px;}
+.menu-section-title{font-family:'Cinzel',serif;font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(201,150,12,0.48);margin-bottom:9px;padding-left:2px;}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:14px;background:rgba(255,255,255,0.022);border:1px solid rgba(201,150,12,0.1);border-radius:3px;margin-bottom:7px;cursor:pointer;transition:all 0.2s;}
+.menu-item:hover{background:rgba(201,150,12,0.07);border-color:rgba(201,150,12,0.22);}
+.menu-item:active{transform:scale(0.99);}
+.menu-item-left{display:flex;align-items:center;gap:13px;}
+.menu-item-icon{width:34px;height:34px;border-radius:50%;background:rgba(201,150,12,0.09);border:1px solid rgba(201,150,12,0.18);display:flex;align-items:center;justify-content:center;font-size:0.95rem;}
+.menu-item-name{font-family:'Source Sans 3',sans-serif;font-size:0.88rem;font-weight:500;color:rgba(249,236,202,0.82);}
+.menu-item-sub{font-size:0.7rem;color:rgba(249,236,202,0.32);margin-top:1px;}
+.menu-item-arrow{color:rgba(201,150,12,0.35);font-size:0.85rem;}
+.modal-list{display:flex;flex-direction:column;gap:10px;max-height:55vh;overflow-y:auto;}
+.modal-list-item{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:3px;padding:14px;cursor:pointer;transition:background 0.2s;}
+.modal-list-item:hover{background:rgba(201,150,12,0.08);}
+.mli-ref{font-family:'Cinzel',serif;font-size:0.75rem;color:var(--gold2);letter-spacing:0.08em;margin-bottom:3px;}
+.mli-overview{font-family:'Cormorant Garamond',serif;font-size:0.92rem;color:rgba(249,236,202,0.55);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.mli-date{font-size:0.65rem;color:rgba(249,236,202,0.25);margin-top:4px;}
+.empty-state{text-align:center;padding:40px 20px;font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(249,236,202,0.3);font-size:1rem;}
+.reading-plan{background:rgba(255,255,255,0.025);border:1px solid var(--border);border-radius:3px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all 0.2s;}
+.reading-plan:hover{background:rgba(201,150,12,0.07);}
+.rp-name{font-family:'Cinzel',serif;font-size:0.8rem;color:var(--gold3);margin-bottom:3px;}
+.rp-desc{font-size:0.75rem;color:rgba(249,236,202,0.4);line-height:1.4;}
+.rp-days{font-family:'Cinzel',serif;font-size:0.6rem;color:var(--gold);margin-top:6px;letter-spacing:0.1em;}
+.plan-option{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:3px;padding:14px;cursor:pointer;transition:all 0.2s;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;}
+.plan-option:hover{background:rgba(201,150,12,0.08);}
+.plan-name{font-family:'Cinzel',serif;font-size:0.78rem;color:var(--gold3);letter-spacing:0.06em;}
+.plan-sub{font-size:0.72rem;color:rgba(249,236,202,0.4);margin-top:2px;}
+.plan-check{color:var(--gold2);font-size:1rem;}
+.reminder-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.reminder-label{font-size:0.88rem;color:rgba(249,236,202,0.78);}
+.reminder-time-input{background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:2px;padding:8px 12px;color:var(--cream);font-size:0.88rem;outline:none;width:120px;text-align:center;}
+.profile-field{margin-bottom:14px;}
+.profile-field label{display:block;font-family:'Cinzel',serif;font-size:0.57rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.profile-input{width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:2px;padding:11px 13px;color:var(--cream);font-size:0.9rem;outline:none;}
+.profile-input:focus{border-color:var(--gold);}
+.save-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--ink);border:none;border-radius:2px;font-family:'Cinzel',serif;font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;margin-top:4px;}
+.faq-item{margin-bottom:10px;border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.faq-q{padding:13px 15px;font-size:0.86rem;color:rgba(249,236,202,0.8);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.02);}
+.faq-q:hover{background:rgba(201,150,12,0.07);}
+.faq-a{padding:0 15px;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s;font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(249,236,202,0.55);line-height:1.6;}
+.faq-a.open{max-height:200px;padding:12px 15px;}
+.faq-arrow{transition:transform 0.3s;color:var(--gold);font-size:0.8rem;}
+.faq-item.open .faq-arrow{transform:rotate(90deg);}
+.contact-field{margin-bottom:12px;}
+.contact-field label{display:block;font-family:'Cinzel',serif;font-size:0.57rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.contact-input,.contact-textarea{width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:2px;padding:11px 13px;color:var(--cream);font-size:0.88rem;outline:none;}
+.contact-textarea{resize:vertical;min-height:90px;font-family:'Source Sans 3',sans-serif;}
+.send-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 100%);color:var(--ink);border:none;border-radius:2px;font-family:'Cinzel',serif;font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;margin-top:4px;}
+.toast{position:fixed;bottom:calc(var(--nav-h) + 16px);left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink3);border:1px solid var(--gold);border-radius:3px;padding:10px 20px;font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--gold3);z-index:300;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+<div class="page active" id="page-welcome">
+  <div class="welcome-hero">
+    <div class="hero-bg"><div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div><div class="ray"></div></div>
+    <div class="ground-glow"></div><div class="bible-cross"></div>
+    <div class="welcome-content">
+      <span class="w-ornament">✦</span>
+      <h1 class="w-title">LOGOS<br>LIGHT</h1>
+      <p class="w-sub">AI Bible Study Companion</p>
+      <div class="w-divider"></div>
+      <p class="w-verse">"Your word is a lamp to my feet<br>and a light to my path."<cite>— Psalm 119:105</cite></p>
+      <button class="w-cta" onclick="goTo('dashboard')">✦ &nbsp; Begin Studying</button>
+    </div>
+    <div class="w-features">
+      <div class="w-feat"><span class="w-feat-icon">📜</span><span class="w-feat-label">Deep Study</span></div>
+      <div class="w-feat"><span class="w-feat-icon">🔤</span><span class="w-feat-label">Greek & Hebrew</span></div>
+      <div class="w-feat"><span class="w-feat-icon">🔗</span><span class="w-feat-label">Cross-Refs</span></div>
+      <div class="w-feat"><span class="w-feat-icon">💬</span><span class="w-feat-label">Reflection</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-dashboard">
+  <div class="dash-header">
+    <p class="dash-greeting" id="dashGreeting">Good morning, seeker</p>
+    <h2 class="dash-title">Study a Passage</h2>
+  </div>
+  <div class="section-pad">
+    <div class="section-head">Quick Access</div>
+    <div class="recent-chips">
+      <span class="recent-chip" onclick="setPassage('John 3:16')">John 3:16</span>
+      <span class="recent-chip" onclick="setPassage('Psalm 23')">Psalm 23</span>
+      <span class="recent-chip" onclick="setPassage('Romans 8:28')">Romans 8:28</span>
+      <span class="recent-chip" onclick="setPassage('Philippians 4:13')">Phil 4:13</span>
+      <span class="recent-chip" onclick="setPassage('Isaiah 40:31')">Isaiah 40:31</span>
+      <span class="recent-chip" onclick="setPassage('Matthew 6:33')">Matt 6:33</span>
+    </div>
+  </div>
+  <div class="study-card">
+    <div class="card-label">✦ &nbsp; Enter Passage</div>
+    <input type="text" class="passage-input" id="passageInput" placeholder="e.g. Romans 8:28 or Psalm 23…"/>
+    <select class="context-select" id="contextSelect">
+      <option value="">Personal devotion</option>
+      <option value="small group">Leading a small group</option>
+      <option value="sermon prep">Preparing a sermon</option>
+      <option value="grief">Going through grief</option>
+      <option value="anxiety">Dealing with anxiety</option>
+      <option value="decision">Facing a big decision</option>
+      <option value="new believer">New to faith</option>
+    </select>
+    <button class="study-btn" id="studyBtn" onclick="runStudy()">✦ &nbsp; Generate Study Brief</button>
+  </div>
+  <div class="error-msg" id="errorMsg"></div>
+  <div class="loading" id="loading"><span class="loading-sym">✦</span><p>Searching the scriptures…</p></div>
+  <div class="results" id="results">
+    <div class="result-header">
+      <div><div class="result-ref" id="resultRef">—</div><div class="result-ver" id="resultVer">AI Study Brief · ESV</div></div>
+      <button class="save-btn-sm" onclick="saveCurrentStudy()">⬇ Save</button>
+    </div>
+    <div id="sectionsContainer"></div>
+  </div>
+</div>
+
+<div class="page" id="page-account">
+  <div class="acc-hero">
+    <div class="avatar" id="avatarInitial">A</div>
+    <div class="acc-name" id="accName">Adam</div>
+    <div class="acc-email" id="accEmail">adam@logoslight.app</div>
+    <span class="plan-badge">✦ Free Plan · 3 studies/day</span>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><span class="stat-num" id="statStudies">0</span><span class="stat-label">Studies</span></div>
+    <div class="stat-card"><span class="stat-num" id="statStreak">1</span><span class="stat-label">Day Streak</span></div>
+    <div class="stat-card"><span class="stat-num" id="statSaved">0</span><span class="stat-label">Saved</span></div>
+  </div>
+  <div class="upgrade-card">
+    <div class="upgrade-title">Upgrade to Pro</div>
+    <p class="upgrade-desc">Unlimited studies, full history, PDF export, personalized devotionals, and sermon prep tools.</p>
+    <button class="upgrade-btn" onclick="openWhop()">✦ &nbsp; Unlock Pro Access</button>
+    <p class="upgrade-price">$9.99 / month · Cancel anytime</p>
+  </div>
+  <div class="menu-section">
+    <div class="menu-section-title">Study</div>
+    <div class="menu-item" onclick="openModal('historyModal')"><div class="menu-item-left"><div class="menu-item-icon">📖</div><div><div class="menu-item-name">Study History</div><div class="menu-item-sub">View past briefs</div></div></div><span class="menu-item-arrow">›</span></div>
+    <div class="menu-item" onclick="openModal('plansModal')"><div class="menu-item-left"><div class="menu-item-icon">🗓</div><div><div class="menu-item-name">Reading Plans</div><div class="menu-item-sub">Structured daily plans</div></div></div><span class="menu-item-arrow">›</span></div>
+    <div class="menu-item" onclick="openModal('savedModal')"><div class="menu-item-left"><div class="menu-item-icon">🔖</div><div><div class="menu-item-name">Saved Passages</div><div class="menu-item-sub">Your bookmarks</div></div></div><span class="menu-item-arrow">›</span></div>
+  </div>
+  <div class="menu-section">
+    <div class="menu-section-title">Settings</div>
+    <div class="menu-item" onclick="openModal('remindersModal')"><div class="menu-item-left"><div class="menu-item-icon">🔔</div><div><div class="menu-item-name">Daily Reminders</div><div class="menu-item-sub">Set your study time</div></div></div><span class="menu-item-arrow">›</span></div>
+    <div class="menu-item" onclick="openModal('translationModal')"><div class="menu-item-left"><div class="menu-item-icon">📖</div><div><div class="menu-item-name">Bible Translation</div><div class="menu-item-sub" id="currentTranslation">ESV</div></div></div><span class="menu-item-arrow">›</span></div>
+    <div class="menu-item" onclick="openModal('profileModal')"><div class="menu-item-left"><div class="menu-item-icon">👤</div><div><div class="menu-item-name">Edit Profile</div><div class="menu-item-sub">Name, email, password</div></div></div><span class="menu-item-arrow">›</span></div>
+  </div>
+  <div class="menu-section">
+    <div class="menu-section-title">Support</div>
+    <div class="menu-item" onclick="openModal('faqModal')"><div class="menu-item-left"><div class="menu-item-icon">❓</div><div><div class="menu-item-name">Help & FAQ</div><div class="menu-item-sub">How to use Logos Light</div></div></div><span class="menu-item-arrow">›</span></div>
+    <div class="menu-item" onclick="openModal('contactModal')"><div class="menu-item-left"><div class="menu-item-icon">✉️</div><div><div class="menu-item-name">Contact Us</div><div class="menu-item-sub">Get in touch</div></div></div><span class="menu-item-arrow">›</span></div>
+    <div class="menu-item" onclick="openWhop()"><div class="menu-item-left"><div class="menu-item-icon">⭐</div><div><div class="menu-item-name">Go Pro</div><div class="menu-item-sub">Upgrade your plan</div></div></div><span class="menu-item-arrow">›</span></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="nav-item active" id="nav-welcome" onclick="goTo('welcome')"><span class="nav-icon">✦</span><span class="nav-label">Home</span></div>
+  <div class="nav-item" id="nav-dashboard" onclick="goTo('dashboard')"><span class="nav-icon">📖</span><span class="nav-label">Study</span></div>
+  <div class="nav-item" id="nav-account" onclick="goTo('account')"><span class="nav-icon">👤</span><span class="nav-label">Account</span></div>
+</nav>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="historyModal" onclick="closeModalOutside(event,'historyModal')"><div class="modal-sheet"><div class="modal-handle"></div><button class="modal-close" onclick="closeModal('historyModal')">✕</button><div class="modal-title">Study History</div><div class="modal-sub">Your recent study sessions</div><div class="modal-list" id="historyList"></div></div></div>
+<div class="modal-overlay" id="savedModal" onclick="closeModalOutside(event,'savedModal')"><div class="modal-sheet"><div class="modal-handle"></div><button class="modal-close" onclick="closeModal('savedModal')">✕</button><div class="modal-title">Saved Passages</div><div class="modal-sub">Tap any passage to study it again</div><div class="modal-list" id="savedList"></div></div></div>
+<div class="modal-overlay" id="plansModal" onclick="closeModalOutside(event,'plansModal')"><div class="modal-sheet"><div class="modal-handle"></div><button class="modal-close" onclick="closeModal('plansModal')">✕</button><div class="modal-title">Reading Plans</div><div class="modal-sub">Choose a structured study journey</div><div class="modal-list"><div class="reading-plan" onclick="startPlan('Gospel of John','John 1:1')"><div class="rp-name">Gospel of John</div><div class="rp-desc">A deep journey through Jesus' life and teaching as told by the beloved disciple.</div><div class="rp-days">21 DAYS</div></div><div class="reading-plan" onclick="startPlan('Psalms of Comfort','Psalm 23')"><div class="rp-name">Psalms of Comfort</div><div class="rp-desc">Thirty psalms for those walking through grief, fear, or uncertainty.</div><div class="rp-days">30 DAYS</div></div><div class="reading-plan" onclick="startPlan('Romans','Romans 1:1')"><div class="rp-name">Romans — Foundations of Faith</div><div class="rp-desc">Paul's masterwork on grace, faith, and righteousness.</div><div class="rp-days">16 DAYS</div></div><div class="reading-plan" onclick="startPlan('Proverbs','Proverbs 1:1')"><div class="rp-name">Proverbs — Wisdom for Life</div><div class="rp-desc">Practical biblical wisdom for decisions, relationships, work, and character.</div><div class="rp-days">31 DAYS</div></div><div class="reading-plan" onclick="startPlan('Sermon on the Mount','Matthew 5:1')"><div class="rp-name">Sermon on the Mount</div><div class="rp-desc">Jesus' foundational teaching on kingdom living studied in depth.</div><div class="rp-days">7 DAYS</div></div></div></div></div>
+<div class="modal-overlay" id="remindersModal" onclick="closeModalOutside(event,'remindersModal')"><div class="modal-sheet"><div class="modal-handle"></div><button class="modal-close" onclick="closeModal('remindersModal')">✕</button><div class="modal-title">Daily Reminders</div><div class="modal-sub">Set a time each day to study the Word</div><div class="reminder-row"><span class="reminder-label">Morning study time</span><input type="time" class="reminder-time-input" id="reminderTime" value="07:00"/></div><div class="reminder-row"><span class="reminder-label">Enable daily reminder</span><label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="checkbox" id="reminderEnabled" style="accent-color:var(--gold);width:16px;height:16px;"/><span style="font-size:0.8rem;color:rgba(249,236,202,0.5);">On</span></label></div><button class="save-btn" onclick="saveReminder()">Save Reminder</button></div></div>
+<div class="modal-overlay" id="translationModal" onclick="closeModalOutside(event,'translationModal')"><div class="modal-sheet"><div class="modal-handle"></div><button class="modal-close" onclick="closeModal('translationModal')">✕</button><div class="modal-title">Bible Translation</div><div class="modal-sub">Choose your preferred translation</div><div class="plan-option" onclick="selectTranslation('ESV')"><div><div class="plan-name">ESV</div><div class="plan-sub">English Standard Version</div></div><span class="plan-check" id="chk-ESV">✦</span></div><div class="plan-option" onclick="selectTranslation('NIV')"><div><div class="plan-name">NIV</div><div class="plan-sub">New International Version</div></div><span class="plan-check" id="chk-NIV" style="opacity:0">✦</span></div><div class="plan-option" onclick="selectTranslation('KJV')"><div><div class="plan-name">KJV</div><div class="plan-sub">King James Version</div></div><span class="plan-check" id="chk-KJV" style="opacity:0">✦</span></div><div class="plan-option" onclick="selectTranslation('NLT')"><div><div class="plan-name">NLT</div><div class="plan-sub">New Living Translation</div></div><span class="plan-check" id="chk-NLT" style="opacity:0">✦</span></div><div class="plan-option" onclick="selectTranslation('NKJV')"><div><div class="plan-name">NKJV</div><div class="plan-sub">New King James Version</div></div><span class="plan-check" id="chk-NKJV" style="opacity:0">✦</span></div></div></div>
+<div class="modal-overlay" id="profileModal" onclick="closeModalOutside(event,'profileModal')"><div class="modal-sheet"><div class="modal-handle"></div><button class="modal-close" onclick="closeModal('profileModal')">✕</button><div class="modal-title">Edit Profile</div><div class="modal-sub">Update your personal details</div><div class="profile-field"><label>Name</label><input type="text" class="profile-input" id="profileName" placeholder="Your name"/></div><div class="profile-field"><label>Email</label><input type="email" class="profile-input" id="profileEmail" placeholder="your@email.com"/></div><div class="profile-field"><label>New Password</label><input type="password" class="profile-input" id="profilePass" placeholder="Leave blank to keep current"/></div><button class="save-btn" onclick="saveProfile()">Save Changes</button></div></div>
+<div class="modal-overlay" id="faqModal" onclick="closeModalOutside(event,'faqModal')"><div class="modal-sheet"><div class="modal-handle"></div><button class="modal-close" onclick="closeModal('faqModal')">✕</button><div class="modal-title">Help & FAQ</div><div class="modal-sub">Common questions about Logos Light</div><div style="max-height:60vh;overflow-y:auto;"><div class="faq-item" id="faq0"><div class="faq-q" onclick="toggleFaq(0)">How do I study a passage?<span class="faq-arrow">›</span></div><div class="faq-a" id="faq-a0">Go to the Study tab, type any Bible reference, choose your context, and tap Generate Study Brief.</div></div><div class="faq-item" id="faq1"><div class="faq-q" onclick="toggleFaq(1)">What is the free plan limit?<span class="faq-arrow">›</span></div><div class="faq-a" id="faq-a1">The free plan gives you 3 study briefs per day. Upgrade to Pro for unlimited access.</div></div><div class="faq-item" id="faq2"><div class="faq-q" onclick="toggleFaq(2)">How do I save a study?<span class="faq-arrow">›</span></div><div class="faq-a" id="faq-a2">After generating a brief, tap the Save button in the top right of the results.</div></div><div class="faq-item" id="faq3"><div class="faq-q" onclick="toggleFaq(3)">Can I use this for sermon prep?<span class="faq-arrow">›</span></div><div class="faq-a" id="faq-a3">Yes. Select "Preparing a sermon" from the context dropdown before generating your brief.</div></div><div class="faq-item" id="faq4"><div class="faq-q" onclick="toggleFaq(4)">How do I cancel my Pro subscription?<span class="faq-arrow">›</span></div><div class="faq-a" id="faq-a4">Subscriptions are managed through Whop. Visit whop.com to manage or cancel anytime.</div></div></div></div></div>
+<div class="modal-overlay" id="contactModal" onclick="closeModalOutside(event,'contactModal')"><div class="modal-sheet"><div class="modal-handle"></div><button class="modal-close" onclick="closeModal('contactModal')">✕</button><div class="modal-title">Contact Us</div><div class="modal-sub">We'll get back to you within 24 hours</div><div class="contact-field"><label>Name</label><input type="text" class="contact-input" id="contactName" placeholder="Your name"/></div><div class="contact-field"><label>Email</label><input type="email" class="contact-input" id="contactEmail" placeholder="your@email.com"/></div><div class="contact-field"><label>Message</label><textarea class="contact-textarea" id="contactMsg" placeholder="How can we help?"></textarea></div><button class="send-btn" onclick="sendContact()">✦ &nbsp; Send Message</button></div></div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+// ── CONFIG ──
+const OR_KEY  = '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';
+const OR_URL  = 'https://openrouter.ai/api/v1/chat/completions';
+const OR_MODEL = 'anthropic/claude-sonnet-4-5';
+const WHOP_URL = 'https://whop.com/checkout/plan_YXkdrQR9OAdth';
+
+// ── STATE ──
+let studyHistory = [], savedPassages = [], currentStudy = null;
+let selectedTranslation = 'ESV';
+let profileData = { name: 'Adam', email: 'adam@logoslight.app' };
+
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+function init(){
+  studyHistory=lsGet('ll_history',[]);
+  savedPassages=lsGet('ll_saved',[]);
+  selectedTranslation=lsGet('ll_translation','ESV');
+  profileData=lsGet('ll_profile',{name:'Adam',email:'adam@logoslight.app'});
+  const h=new Date().getHours();
+  document.getElementById('dashGreeting').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', seeker';
+  updateStats();loadProfile();updateTranslationDisplay();loadReminderSettings();
+}
+
+function updateStats(){
+  document.getElementById('statStudies').textContent=studyHistory.length;
+  document.getElementById('statSaved').textContent=savedPassages.length;
+}
+
+function loadProfile(){
+  document.getElementById('accName').textContent=profileData.name||'Adam';
+  document.getElementById('accEmail').textContent=profileData.email||'';
+  document.getElementById('avatarInitial').textContent=(profileData.name||'A')[0].toUpperCase();
+  document.getElementById('profileName').value=profileData.name||'';
+  document.getElementById('profileEmail').value=profileData.email||'';
+}
+
+function updateTranslationDisplay(){
+  document.getElementById('currentTranslation').textContent=selectedTranslation;
+  const v=document.getElementById('resultVer');
+  if(v) v.textContent=`AI Study Brief · ${selectedTranslation}`;
+  ['ESV','NIV','KJV','NLT','NKJV'].forEach(t=>{
+    const el=document.getElementById('chk-'+t);
+    if(el) el.style.opacity=t===selectedTranslation?'1':'0';
+  });
+}
+
+function loadReminderSettings(){
+  const r=lsGet('ll_reminder',{});
+  if(r.time) document.getElementById('reminderTime').value=r.time;
+  if(r.enabled) document.getElementById('reminderEnabled').checked=r.enabled;
+}
+
+function goTo(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.getElementById('nav-'+page).classList.add('active');
+  document.getElementById('page-'+page).scrollTop=0;
+  if(page==='account') updateStats();
+}
+
+function setPassage(ref){
+  document.getElementById('passageInput').value=ref;
+  goTo('dashboard');
+  setTimeout(()=>document.getElementById('passageInput').focus(),400);
+}
+
+function openWhop(){ window.open(WHOP_URL,'_blank'); }
+
+function openModal(id){
+  if(id==='historyModal') renderHistory();
+  if(id==='savedModal') renderSaved();
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function closeModalOutside(e,id){ if(e.target===document.getElementById(id)) closeModal(id); }
+
+// ── STUDY ──
+const SYSTEM_PROMPT=`You are a biblical scholar for the Logos Light AI Bible Study app.
+You MUST respond with ONLY a raw JSON object. No markdown. No code fences. No extra text. Just the JSON object starting with { and ending with }.
+
+{
+  "reference": "passage reference exactly as given",
+  "overview": "2-3 paragraphs summarising the passage in plain English",
+  "historical_context": "2-3 paragraphs on the author, audience, era and backdrop",
+  "language_insights": "2-3 paragraphs on key Hebrew or Greek words and what is lost in translation",
+  "cross_references": [
+    {"verse":"Book Ch:V","note":"one sentence on the thematic connection"},
+    {"verse":"Book Ch:V","note":"one sentence on the thematic connection"},
+    {"verse":"Book Ch:V","note":"one sentence on the thematic connection"},
+    {"verse":"Book Ch:V","note":"one sentence on the thematic connection"},
+    {"verse":"Book Ch:V","note":"one sentence on the thematic connection"}
+  ],
+  "themes": ["Theme 1","Theme 2","Theme 3","Theme 4","Theme 5"],
+  "questions": ["Question 1?","Question 2?","Question 3?","Question 4?"],
+  "application": "2-3 paragraphs of concrete practical application tailored to the user context if provided"
+}`;
+
+async function runStudy(){
+  const passage=document.getElementById('passageInput').value.trim();
+  const context=document.getElementById('contextSelect').value;
+  const btn=document.getElementById('studyBtn');
+  const loading=document.getElementById('loading');
+  const results=document.getElementById('results');
+  const errorMsg=document.getElementById('errorMsg');
+
+  if(!passage){ errorMsg.textContent='Please enter a passage reference.'; errorMsg.classList.add('visible'); return; }
+
+  errorMsg.classList.remove('visible');
+  btn.disabled=true;
+  results.classList.remove('visible');
+  loading.classList.add('visible');
+
+  const userMsg=`Passage: ${passage}\nTranslation: ${selectedTranslation}${context?'\nContext: '+context:''}`;
+
+  try {
+    const res = await fetch(OR_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${OR_KEY}`,
+        'HTTP-Referer': window.location.href,
+        'X-Title': 'Logos Light Bible Study'
+      },
+      body: JSON.stringify({
+        model: OR_MODEL,
+        messages: [
+          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'user', content: userMsg }
+        ],
+        max_tokens: 2000,
+        temperature: 0.7,
+        response_format: { type: 'json_object' }
+      })
+    });
+
+    if(!res.ok){
+      let errMsg = `API error ${res.status}`;
+      try { const e=await res.json(); errMsg=e?.error?.message||errMsg; } catch(ex){}
+      throw new Error(errMsg);
+    }
+
+    const data=await res.json();
+    const raw=data?.choices?.[0]?.message?.content||'';
+
+    // Robust JSON extraction
+    let study;
+    try {
+      study = JSON.parse(raw);
+    } catch(ex) {
+      const start=raw.indexOf('{');
+      const end=raw.lastIndexOf('}');
+      if(start===-1||end===-1) throw new Error('Could not parse response. Please try again.');
+      study = JSON.parse(raw.slice(start,end+1));
+    }
+
+    currentStudy={...study,context,date:new Date().toISOString()};
+    studyHistory.unshift(currentStudy);
+    if(studyHistory.length>50) studyHistory=studyHistory.slice(0,50);
+    lsSet('ll_history',studyHistory);
+
+    renderResults(study);
+    loading.classList.remove('visible');
+    results.classList.add('visible');
+    showToast('Study brief ready ✦');
+
+  } catch(err){
+    loading.classList.remove('visible');
+    errorMsg.textContent='⚠ '+err.message;
+    errorMsg.classList.add('visible');
+    console.error('Study error:',err);
+  } finally {
+    btn.disabled=false;
+  }
+}
+
+function renderResults(s){
+  document.getElementById('resultRef').textContent=s.reference||'';
+  document.getElementById('resultVer').textContent=`AI Study Brief · ${selectedTranslation}`;
+  const c=document.getElementById('sectionsContainer');
+  c.innerHTML='';
+  const secs=[
+    {icon:'📜',label:'Overview',html:toParas(s.overview)},
+    {icon:'🏛',label:'Historical Context',html:toParas(s.historical_context)},
+    {icon:'🔤',label:'Original Language',html:toParas(s.language_insights)},
+    {icon:'🔗',label:'Cross-References',html:(s.cross_references||[]).map(cr=>`<div class="cr-item"><div class="cr-verse">${cr.verse}</div><div class="cr-note">${cr.note}</div></div>`).join('')},
+    {icon:'⛪',label:'Theological Themes',html:`<div class="theme-tags">${(s.themes||[]).map(t=>`<span class="theme-tag">${t}</span>`).join('')}</div>`},
+    {icon:'💬',label:'Reflection Questions',html:`<div>${(s.questions||[]).map((q,i)=>`<div class="q-item"><div class="q-num">${String(i+1).padStart(2,'0')}</div><div class="q-text">${q}</div></div>`).join('')}</div>`},
+    {icon:'🌿',label:'Practical Application',html:toParas(s.application)},
+  ];
+  secs.forEach(sec=>{
+    const d=document.createElement('div');
+    d.className='section';
+    d.innerHTML=`<div class="sec-label"><span>${sec.icon}</span>${sec.label}</div><div class="sec-content">${sec.html}</div>`;
+    c.appendChild(d);
+  });
+}
+
+function toParas(text){
+  if(!text) return '';
+  return text.split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${p.trim()}</p>`).join('');
+}
+
+function saveCurrentStudy(){
+  if(!currentStudy){showToast('Generate a study first');return;}
+  if(savedPassages.find(s=>s.reference===currentStudy.reference)){showToast('Already saved ✦');return;}
+  savedPassages.unshift(currentStudy);
+  lsSet('ll_saved',savedPassages);
+  updateStats();
+  showToast('Passage saved ✦');
+}
+
+function renderHistory(){
+  const el=document.getElementById('historyList');
+  if(!studyHistory.length){el.innerHTML='<div class="empty-state">No studies yet. Start studying to build your history.</div>';return;}
+  el.innerHTML=studyHistory.map((s,i)=>`<div class="modal-list-item" onclick="loadStudy(${i},'history')"><div class="mli-ref">${s.reference}</div><div class="mli-overview">${(s.overview||'').split('\n')[0]}</div><div class="mli-date">${new Date(s.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div></div>`).join('');
+}
+
+function renderSaved(){
+  const el=document.getElementById('savedList');
+  if(!savedPassages.length){el.innerHTML='<div class="empty-state">No saved passages yet. Tap Save on any study brief.</div>';return;}
+  el.innerHTML=savedPassages.map((s,i)=>`<div class="modal-list-item" onclick="loadStudy(${i},'saved')"><div class="mli-ref">${s.reference}</div><div class="mli-overview">${(s.overview||'').split('\n')[0]}</div><div class="mli-date">${new Date(s.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div></div>`).join('');
+}
+
+function loadStudy(i,source){
+  const list=source==='history'?studyHistory:savedPassages;
+  const study=list[i];
+  if(!study) return;
+  currentStudy=study;
+  document.getElementById('passageInput').value=study.reference;
+  renderResults(study);
+  document.getElementById('results').classList.add('visible');
+  closeModal(source==='history'?'historyModal':'savedModal');
+  goTo('dashboard');
+  setTimeout(()=>document.getElementById('results').scrollIntoView({behavior:'smooth'}),400);
+}
+
+function startPlan(name,passage){closeModal('plansModal');setPassage(passage);showToast('Plan started: '+name);}
+function selectTranslation(t){selectedTranslation=t;lsSet('ll_translation',t);updateTranslationDisplay();closeModal('translationModal');showToast('Translation set to '+t);}
+function saveReminder(){const time=document.getElementById('reminderTime').value;const enabled=document.getElementById('reminderEnabled').checked;lsSet('ll_reminder',{time,enabled});closeModal('remindersModal');showToast(enabled?`Reminder set for ${time} ✦`:'Reminder disabled');}
+function saveProfile(){const name=document.getElementById('profileName').value.trim()||'Adam';const email=document.getElementById('profileEmail').value.trim();profileData={name,email};lsSet('ll_profile',profileData);loadProfile();closeModal('profileModal');showToast('Profile updated ✦');}
+function toggleFaq(i){document.getElementById('faq-a'+i).classList.toggle('open');document.getElementById('faq'+i).classList.toggle('open');}
+function sendContact(){const n=document.getElementById('contactName').value.trim(),e=document.getElementById('contactEmail').value.trim(),m=document.getElementById('contactMsg').value.trim();if(!n||!e||!m){showToast('Please fill all fields');return;}document.getElementById('contactName').value='';document.getElementById('contactEmail').value='';document.getElementById('contactMsg').value='';closeModal('contactModal');showToast("Message sent — we'll reply soon ✦");}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+document.getElementById('passageInput').addEventListener('keydown',e=>{if(e.key==='Enter') runStudy();});
+
+init();
+</script>
+</body>
+</html>
